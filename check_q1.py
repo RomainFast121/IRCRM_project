@@ -4,14 +4,11 @@ Script written by Claude AI to check the impact of the proxy used for the 19 Aug
 
 
 import bisect, numpy as np, pandas as pd, datetime as dt
+from pathlib import Path
 from dateutil.relativedelta import relativedelta, WE
 
 t0 = pd.Timestamp('2026-08-19')
-rows = [('SOFR','ON',3.620,'2026-08-20'),('SR1','Aug-26',96.361,'2026-09-01'),('SR1','Sep-26',96.301,'2026-10-01'),
-('SR3','Sep-26',96.195,'2026-12-16'),('SR3','Dec-26',96.072,'2027-03-17'),('SR3','Mar-27',96.015,'2027-06-16'),
-('SR3','Jun-27',95.999,'2027-09-15'),('OIS','2Y',4.0,'2028-08-21'),('OIS','3Y',4.0,'2029-08-20'),('OIS','5Y',4.04,'2031-08-19'),
-('OIS','7Y',4.12,'2033-08-19'),('OIS','10Y',4.24,'2036-08-19'),('OIS','15Y',4.37,'2041-08-19'),('OIS','20Y',4.42,'2046-08-20'),('OIS','30Y',4.4,'2056-08-21')]
-df = pd.DataFrame(rows, columns=['type','tenor','quote','maturity']); df['maturity']=pd.to_datetime(df['maturity'])
+df = pd.read_csv(Path(__file__).with_name('market_data_split.csv'), parse_dates=['maturity'])
 act360=lambda a,b:(b-a).days/360
 act365=lambda a,b:(b-a).days/365
 def following(d): return pd.Timestamp(np.busday_offset(np.datetime64(d,'D'),0,roll='following'))
